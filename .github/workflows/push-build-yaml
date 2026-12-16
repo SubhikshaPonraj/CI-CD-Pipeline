@@ -1,0 +1,41 @@
+
+name: Build and push Docker image
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERUSER }}
+          password: ${{ secrets.DOCKERPASS }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ vars.DOCKERUSER }}/intern-assessment:v1
+            ${{ vars.DOCKERUSER }}/intern-assessment:latest
+
+      - name: Show pushed image tags
+        run: |
+          echo "Image pushed successfully:"
+          echo "${{ vars.DOCKERUSER }}/intern-assessment:v1"
+          echo "${{ vars.DOCKERUSER }}/intern-assessment:latest"
+
+
