@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
-        message = b"Hello! I am Subhiksha. Welcome to my CI/CD Pipeline! Second change successful."
+        message = b"Intern Assessment Subhiksha A P"
 
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
